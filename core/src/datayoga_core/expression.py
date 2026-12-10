@@ -10,9 +10,6 @@ except ImportError:
     try:
         # pysqlite3-binary has no Linux ARM64 wheel
         import sqlean as sqlite3
-
-        # keep the function set of plain SQLite
-        sqlite3.extensions.disable_all()
     except ImportError:
         import sqlite3
 
@@ -100,6 +97,10 @@ class SQLExpression(Expression):
         if sqlite3.sqlite_version_info < (3, 8, 8):
             raise ValueError(
                 f"must have SQLite v3.8.8 and above to use SQL expressions. Found {sqlite3.sqlite_version_info}")
+
+        if sqlite3.__name__ == "sqlean":
+            # keep the function set of plain SQLite; this applies to every sqlean connection opened afterwards
+            sqlite3.extensions.disable_all()
 
         # we turn off `check_same_thread` to gain performance benefit by reusing the same connection object
         # safe to use since we are only creating in memory structures
