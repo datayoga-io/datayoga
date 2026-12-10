@@ -7,7 +7,14 @@ try:
     # older linux doesn't have adequate version
     import pysqlite3 as sqlite3
 except ImportError:
-    import sqlite3
+    try:
+        # pysqlite3-binary has no Linux ARM64 wheel
+        import sqlean as sqlite3
+
+        # keep the function set of plain SQLite
+        sqlite3.extensions.disable_all()
+    except ImportError:
+        import sqlite3
 
 from abc import abstractmethod
 from enum import Enum, unique

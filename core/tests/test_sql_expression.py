@@ -1,7 +1,7 @@
 import datetime
 
 import pytest
-from datayoga_core.expression import SQLExpression
+from datayoga_core.expression import SQLExpression, sqlite3
 
 
 def test_sql_expression():
@@ -124,3 +124,28 @@ def test_sql_concat_null():
     sql_expression = SQLExpression()
     sql_expression.compile("a||' '||b")
     assert sql_expression.search_bulk([{"a": "Y", "b": "Z"}, {"b": "c"}]) == ["Y Z", None]
+
+
+def test_sql_concat_function():
+    sql_expression = SQLExpression()
+    sql_expression.compile("concat(a, ' ', b)")
+    assert sql_expression.search_bulk([{"a": "Y", "b": "Z"}, {"b": "c"}]) == ["Y Z", " c"]
+
+
+def test_sql_math_function():
+    sql_expression = SQLExpression()
+    sql_expression.compile("sqrt(a)")
+    assert sql_expression.search({"a": 16}) == 4.0
+
+
+def test_sql_json_extract_operator():
+    sql_expression = SQLExpression()
+    sql_expression.compile("a ->> '$.b'")
+    assert sql_expression.search({"a": '{"b": 1}'}) == 1
+
+
+def test_sql_no_sqlean_functions():
+    sql_expression = SQLExpression()
+    sql_expression.compile("sqlean_version()")
+    with pytest.raises(sqlite3.OperationalError, match="no such function"):
+        sql_expression.search({"a": 1})

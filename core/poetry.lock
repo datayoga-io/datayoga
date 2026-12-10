@@ -3264,6 +3264,58 @@ pymysql = ["pymysql"]
 sqlcipher = ["sqlcipher3_binary"]
 
 [[package]]
+name = "sqlean-py"
+version = "3.55.0"
+description = "sqlite3 with extensions"
+optional = false
+python-versions = ">=3.10"
+files = [
+    {file = "sqlean_py-3.55.0-cp310-cp310-macosx_10_15_x86_64.whl", hash = "sha256:ec251be591174f4366fdca0984d42ecb336fbad60f6272b6f787bed76493eae6"},
+    {file = "sqlean_py-3.55.0-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:656a4598b4b3c0087587801cef4f851625717046d70060d5dac1ce4e7638282d"},
+    {file = "sqlean_py-3.55.0-cp310-cp310-manylinux_2_28_aarch64.whl", hash = "sha256:391b532f8c52e87b0d5ed046f5a13e42c2afd50835848ad291f8057385814fc4"},
+    {file = "sqlean_py-3.55.0-cp310-cp310-manylinux_2_28_x86_64.whl", hash = "sha256:0a51847b73940ba23ce7da4a151be2df04867d01464c98ccd229cc478c7e647c"},
+    {file = "sqlean_py-3.55.0-cp310-cp310-musllinux_1_2_aarch64.whl", hash = "sha256:24234a99c543690759417142b6f2730dafd2165b8ac69c1bd9de7cd1141ecb71"},
+    {file = "sqlean_py-3.55.0-cp310-cp310-musllinux_1_2_x86_64.whl", hash = "sha256:d4bed88de9e1ea320e6afa6a23e07e1e07facc8cfda5e220e69ed3fcf0f048de"},
+    {file = "sqlean_py-3.55.0-cp310-cp310-win_amd64.whl", hash = "sha256:60c37a33fbe3fed24af4a6b7b6203b167b6c38c04ed71e35b45f626c54a78b3f"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-macosx_10_15_x86_64.whl", hash = "sha256:6b789526400a4c2f34fd075bf6c1fc3fff2da72804949b30c91a91425c69baf5"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-macosx_11_0_arm64.whl", hash = "sha256:3e36492f23f134fe10fb69d9727e8392c0a1bbb1400773066131d98eafdf1a9f"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-manylinux_2_28_aarch64.whl", hash = "sha256:f0baa5d98a87dfbfad40dd2bba0426779bd8fce671af55128f82f244c74d32e9"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-manylinux_2_28_x86_64.whl", hash = "sha256:fa8224026c3d88e03e778e683aaa87e7641371b447a4854d2f288c590c29f170"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-musllinux_1_2_aarch64.whl", hash = "sha256:383c9c77bd99d05da6abae66e02ca09dcf95856d6d5fc53f44e63b27b1e1c30b"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-musllinux_1_2_x86_64.whl", hash = "sha256:e94ac5762a4909fc3cd0fd31fc2304033c534aa5f9dd721b0d78d406e62d7b59"},
+    {file = "sqlean_py-3.55.0-cp311-cp311-win_amd64.whl", hash = "sha256:475bb9b105a3f54df2c264afe30522736b24fcee625c704fd8c9e9070afee097"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-macosx_10_15_x86_64.whl", hash = "sha256:03e43cd166724e197ba655364956ecce9e4ad4d80e1fcb97adfe51d03464b591"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-macosx_11_0_arm64.whl", hash = "sha256:53c682411d9f262113409e7fa76a09a5bb3b3a1195d252da909aa9213ee537e6"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-manylinux_2_28_aarch64.whl", hash = "sha256:6e1f1a0d9e3530ada5b782c6c1bea81eea113358b3f4d724b85b4badd41e34b0"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-manylinux_2_28_x86_64.whl", hash = "sha256:fb394c82190d0a848cd40c4ea377e602afa5fca9db233935d1fe294ebfe64737"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-musllinux_1_2_aarch64.whl", hash = "sha256:1a750021ee906cf6f8dafac6ebd44734e32f884a490c0dd3c4781d24a609d238"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-musllinux_1_2_x86_64.whl", hash = "sha256:253b93434a2342990a17ec30da1c7c9771b7de5b655069fd61119640f8928de9"},
+    {file = "sqlean_py-3.55.0-cp312-cp312-win_amd64.whl", hash = "sha256:1f6994a369ae065363d8790cfa01eade85a588b472c303195d67f1a33baa9cf6"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-macosx_10_15_x86_64.whl", hash = "sha256:c34fa0ca2d8b2d75d4160df767a978cc367cc805cc6e8cfcaf06e36b254747ab"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-macosx_11_0_arm64.whl", hash = "sha256:6c86446479bb90376809eeb6e25a6de4e27494dd6fdc7216f0c6263f3c759876"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-manylinux_2_28_aarch64.whl", hash = "sha256:dabe3b30a703cefd9cd678b7bba86c22bfbad4957ab015e5355d215368131450"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-manylinux_2_28_x86_64.whl", hash = "sha256:7cadd17f54e6a56c31c2d3ca2ab97824ec36642b0bbc8f9150241185a1d7a033"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-musllinux_1_2_aarch64.whl", hash = "sha256:0908a3d2dfa99da1054ee6357d3508b3388492d79440de0f9ecb1cd1f167dbc8"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-musllinux_1_2_x86_64.whl", hash = "sha256:d918bbbadd19f33743eb7e3989906fadf0c0da3ea0f71a19fca0bb949c01a9b9"},
+    {file = "sqlean_py-3.55.0-cp313-cp313-win_amd64.whl", hash = "sha256:769d976ca7d360729e61215456818bf744f54757672b7ebe380269995afe42c8"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-macosx_10_15_x86_64.whl", hash = "sha256:e6fe02603d643146498aa6eb3183de86de82a9b9336fe8607e12047bc75f44ad"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-macosx_11_0_arm64.whl", hash = "sha256:651e8666f0debdeb241a18561e6c502fdb6967a71d4d75adedaabd184422c8fd"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-manylinux_2_28_aarch64.whl", hash = "sha256:69a45f245b73e4a8d2cbc53bbf583ddfa31b29005f1560612d8c19ae09cb56e9"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-manylinux_2_28_x86_64.whl", hash = "sha256:49415f42e81cf4c80bcdc49775890f28ff6540875b0492feaf17088af99f0937"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-musllinux_1_2_aarch64.whl", hash = "sha256:f8b3d479aa81a86dbe2f348c293cb75ece6b2e50c1caece60eec76cb761af58f"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-musllinux_1_2_x86_64.whl", hash = "sha256:a0e5b5eafcc106d92c88ce3af3af5516dc058cf7de1bac2d2c2018b84d2a2e67"},
+    {file = "sqlean_py-3.55.0-cp314-cp314-win_amd64.whl", hash = "sha256:dfd58eea1769fe737846420a6f1ccd1467ca9f8fc1615a098b123ad1ba31b2e5"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-macosx_10_15_x86_64.whl", hash = "sha256:ff0799e2405e3797930cd8b94c731d641581aa1aadb015aa74e3d35eddc3f96f"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-macosx_11_0_arm64.whl", hash = "sha256:000096d0a0fc712dafb9f1278dd07d7a2f52f0932a287811ee4015fe6c12e0cf"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-manylinux_2_28_aarch64.whl", hash = "sha256:d141c357c55fdc923993982d4463553c918a2af9fbf5bcc902ef68f4eac64ed7"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-manylinux_2_28_x86_64.whl", hash = "sha256:44468d6f2939f6361ea0d35ed46cc58d36112c21a57e1fb788dc9958d5f4eea0"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-musllinux_1_2_aarch64.whl", hash = "sha256:23951744e4b2f5bbb5700e4edefad1f31d1d0dc1987dd1da3efc4ce994cdb03b"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-musllinux_1_2_x86_64.whl", hash = "sha256:01dfe79b6a51ffb2836e6f3191d358f6c574caf899c85dbbd32948a597ccf324"},
+    {file = "sqlean_py-3.55.0-cp315-cp315-win_amd64.whl", hash = "sha256:00cb6d4509f7f550e46c02a0c650ed615c4dfd80eb2b037dd364fd187baf3f72"},
+    {file = "sqlean_py-3.55.0.tar.gz", hash = "sha256:f674153c2319eade8b3df7de0382661b5c05c3cc701bfb12153cd148a07a7f33"},
+]
+
+[[package]]
 name = "sqlglot"
 version = "10.6.4"
 description = "An easily customizable SQL parser and transpiler"
@@ -3705,4 +3757,4 @@ unit-test = ["SQLAlchemy", "aiohttp", "azure-eventhub", "azure-eventhub-checkpoi
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.10"
-content-hash = "ade66a565f8796372bd6fc935cfd1cdf692ebf1d3c3edf60ecf54892692005a8"
+content-hash = "9f5138606a0ebe371c1de1ccc4976491802ab729392abb1bcb7ac804edaaaf20"
