@@ -1,7 +1,7 @@
 import datetime
 
 import pytest
-from datayoga_core.expression import SQLExpression
+from datayoga_core.expression import SQLExpression, sqlite3
 
 
 def test_sql_expression():
@@ -124,3 +124,27 @@ def test_sql_concat_null():
     sql_expression = SQLExpression()
     sql_expression.compile("a||' '||b")
     assert sql_expression.search_bulk([{"a": "Y", "b": "Z"}, {"b": "c"}]) == ["Y Z", None]
+
+
+@pytest.mark.parametrize(
+    "expression, data, expected, min_sqlite",
+    [
+        pytest.param("concat(a, ' ', b)", [{"a": "Y", "b": "Z"}, {"b": "c"}], ["Y Z", " c"], (3, 44, 0), id="concat"),
+        pytest.param("sqrt(a)", [{"a": 16}], [4.0], (3, 35, 0), id="math"),
+        pytest.param("a ->> '$.b'", [{"a": '{"b": 1}'}], [1], (3, 38, 0), id="json-extract-operator"),
+    ],
+)
+def test_sql_modern_functions(expression, data, expected, min_sqlite):
+    if sqlite3.sqlite_version_info < min_sqlite:
+        pytest.skip(f"requires SQLite >= {'.'.join(map(str, min_sqlite))}")
+
+    sql_expression = SQLExpression()
+    sql_expression.compile(expression)
+    assert sql_expression.search_bulk(data) == expected
+
+
+def test_sql_no_sqlean_functions():
+    sql_expression = SQLExpression()
+    sql_expression.compile("sqlean_version()")
+    with pytest.raises(sqlite3.OperationalError, match="no such function"):
+        sql_expression.search({"a": 1})

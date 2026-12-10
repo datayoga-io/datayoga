@@ -10,7 +10,7 @@ nav_order: 10
 
 ## Installation
 
-`datayoga-core` requires Python 3.10 or newer.
+`datayoga-core` requires Python 3.10 or newer. On Linux ARM64, it also requires glibc 2.28 or newer, or musl, to install its bundled SQLite.
 
 ```bash
 pip install datayoga-core
